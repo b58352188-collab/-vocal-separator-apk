@@ -29,15 +29,14 @@ jobs:
             libncursesw5-dev libtinfo6 cmake
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+        uses: : android-actions/setup-android@v4
       - name: Install stable Android tools
         run: |
           yes | sdkmanager --licenses
           sdkmanager --install \
             "platform-tools" \
             "platforms;android-34" \
-            "build-tools;35.0.0"
+            "build-;35.0.0"
 
           mkdir -p "$ANDROID_HOME/tools/bin"
           ln -sfn \
