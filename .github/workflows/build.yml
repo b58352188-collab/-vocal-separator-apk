@@ -1,4 +1,3 @@
-
 name: Build APK
 on: [push, workflow_dispatch]
 
@@ -19,7 +18,8 @@ jobs:
       - name: Build with Buildozer
         run: |
           export CMAKE_POLICY_VERSION_MINIMUM=3.5
-          buildozer -v android debug
+          export FORCE_ALLOW_ROOT=1
+          yes | buildozer -v android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
